@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Amazon Search Focus",
+  "name": "Universal Search Focus",
   "version": "1.0",
-  "description": "Focus Amazon search box when pressing '/' key",
+  "description": "Focus search box on any website when pressing '/' key",
   "content_scripts": [
     {
-      "matches": ["*://*.amazon.com/*", "*://*.amazon.co.uk/*", "*://*.amazon.ca/*", "*://*.amazon.de/*", "*://*.amazon.fr/*", "*://*.amazon.it/*", "*://*.amazon.es/*", "*://*.amazon.in/*", "*://*.amazon.com.au/*", "*://*.amazon.co.jp/*"],
+      "matches": ["<all_urls>"],
       "js": ["content.js"],
       "run_at": "document_end"
     }

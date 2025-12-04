@@ -1,16 +1,17 @@
-# Amazon Search Focus Extension
+# Universal Search Focus Extension
 
-A simple Chrome extension that lets you quickly focus on Amazon's search box by pressing the `/` key, just like how you can focus search on websites like GitHub or Reddit.
+A Chrome extension that lets you quickly focus on any website's search box by pressing the `/` key, just like how you can focus search on websites like GitHub or Reddit.
 
 ## Why This Extension?
 
-When browsing Amazon, you often want to search for something new without having to scroll up or click on the search box. This extension provides a keyboard shortcut familiar to developers and power users - simply press `/` to instantly focus the search box and start typing your query.
+When browsing any website, you often want to search for something without having to scroll up or click on the search box. This extension provides a keyboard shortcut familiar to developers and power users - simply press `/` to instantly focus the search box and start typing your query.
 
 **Key Features:**
-- Press `/` to instantly focus Amazon's search box
-- Works across all Amazon domains (amazon.com, amazon.co.uk, amazon.de, etc.)
+- Press `/` to instantly focus any website's search box
+- Works on all websites with intelligent search box detection
 - Smart detection - won't interfere when you're already typing in input fields
 - Automatically selects existing text in the search box for easy replacement
+- Supports common search patterns and major websites (Google, YouTube, Twitter, Wikipedia, Amazon, etc.)
 - Lightweight and fast
 
 ## Installation
@@ -21,7 +22,7 @@ When browsing Amazon, you often want to search for something new without having 
 ### Method 2: Install as Developer Extension
 
 1. **Download the extension:**
-   - Clone this repository: `git clone https://github.com/anuphw/amazon.git`
+   - Clone this repository: `git clone https://github.com/anuphw/universal-search-focus.git`
    - Or download as ZIP and extract
 
 2. **Load in Chrome:**
@@ -32,38 +33,45 @@ When browsing Amazon, you often want to search for something new without having 
    - The extension should now appear in your extensions list
 
 3. **Test it out:**
-   - Visit any Amazon website (amazon.com, amazon.co.uk, etc.)
+   - Visit any website (Google, YouTube, Amazon, Wikipedia, etc.)
    - Press `/` anywhere on the page
    - The search box should be focused and ready for your query!
 
 ## Usage
 
-1. Navigate to any Amazon website
+1. Navigate to any website
 2. Press the `/` key on your keyboard
 3. Start typing your search query
 4. Press Enter to search
 
 **Note:** The `/` shortcut only works when you're not already typing in an input field, text area, or content-editable element.
 
-## Supported Amazon Domains
+## How It Works
 
-- amazon.com
-- amazon.co.uk
-- amazon.ca
-- amazon.de
-- amazon.fr
-- amazon.it
-- amazon.es
-- amazon.in
-- amazon.com.au
-- amazon.co.jp
+The extension intelligently detects search boxes on any website by looking for:
+- Inputs with search-specific types, names, and attributes
+- Common search box patterns and ARIA labels
+- Site-specific selectors for major websites
+- Visual cues like input placement and size
+
+## Supported Websites
+
+Works on virtually any website with a search box, including:
+- **Search Engines:** Google, Bing, DuckDuckGo
+- **Social Media:** Twitter/X, Reddit, LinkedIn
+- **E-commerce:** Amazon, eBay, Etsy
+- **Video:** YouTube, Vimeo, Twitch
+- **Knowledge:** Wikipedia, Stack Overflow, GitHub
+- **News:** CNN, BBC, Reuters
+- And thousands more!
 
 ## Technical Details
 
 The extension uses a content script that:
 - Listens for the `/` keypress event
 - Checks if the user is currently typing in any input field
-- Focuses the Amazon search box using multiple selector strategies
+- Intelligently identifies search boxes using multiple strategies
+- Focuses the most relevant search input and selects existing text
 - Prevents the default `/` behavior when the shortcut is triggered
 
 ## Contributing
