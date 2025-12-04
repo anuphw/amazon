@@ -48,11 +48,22 @@ When browsing any website, you often want to search for something without having
 
 ## How It Works
 
-The extension intelligently detects search boxes on any website by looking for:
+The extension intelligently detects search functionality on any website through a two-step approach:
+
+### **Step 1: Direct Search Input Detection**
 - Inputs with search-specific types, names, and attributes
 - Common search box patterns and ARIA labels
 - Site-specific selectors for major websites
 - Visual cues like input placement and size
+
+### **Step 2: Click-to-Reveal Search (New!)**
+When no visible search input is found, the extension will:
+- Detect clickable search icons and buttons (magnifying glass icons, etc.)
+- Automatically click them to reveal hidden search boxes
+- Focus the newly revealed search input
+- Support modern websites with collapsible/hidden search interfaces
+
+**Note:** Some websites may use complex search implementations that aren't detected. The extension works best with standard search patterns and popular websites.
 
 ## Supported Websites
 
